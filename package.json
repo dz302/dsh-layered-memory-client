@@ -1,7 +1,7 @@
 {
   "name": "dsh-layered-memory-client",
-  "version": "0.1.1",
-  "description": "DSH client tools for a layered hybrid memory HTTP API (state/decisions/search/add/reindex), with optional turn-end auto-write.",
+  "version": "0.2.0",
+  "description": "Local-only DSH memory tools: stores layered memories per project inside each workspace folder, with optional local turn-end auto-write.",
   "type": "module",
   "main": "lib/index.js",
   "exports": {
@@ -22,7 +22,8 @@
     "dsh",
     "dsh-plugin",
     "memory",
-    "hybrid-memory",
+    "layered-memory",
+    "local-first",
     "context"
   ],
   "license": "MIT",
