@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Layered memory client",
+    "description": "Exposes layered-memory tools (context, search, add, status, reindex) backed by a remote memory HTTP API, and can automatically save completed turns to the configured project."
+  }
+}

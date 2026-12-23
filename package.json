@@ -1,0 +1,49 @@
+{
+  "name": "dsh-layered-memory-client",
+  "version": "0.1.1",
+  "description": "DSH client tools for a layered hybrid memory HTTP API (state/decisions/search/add/reindex), with optional turn-end auto-write.",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md"
+  ],
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "memory",
+    "hybrid-memory",
+    "context"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dz302/dsh-layered-memory-client.git"
+  },
+  "homepage": "https://github.com/dz302/dsh-layered-memory-client#readme",
+  "bugs": {
+    "url": "https://github.com/dz302/dsh-layered-memory-client/issues"
+  },
+  "engines": {
+    "node": ">=18",
+    "dsh": "^0.3.0-rc.4"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

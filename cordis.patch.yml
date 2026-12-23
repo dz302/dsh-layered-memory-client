@@ -1,0 +1,4 @@
+# Layered hybrid memory client tools
+- insert:
+    - id: layered-memory
+      name: dsh-layered-memory-client
