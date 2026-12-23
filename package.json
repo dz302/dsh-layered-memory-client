@@ -1,7 +1,7 @@
 {
   "name": "dsh-layered-memory-client",
-  "version": "0.2.0",
-  "description": "Local-only DSH memory tools: stores layered memories per project inside each workspace folder, with optional local turn-end auto-write.",
+  "version": "0.3.0",
+  "description": "Local-only DSH memory tools: per-project structured facts and summaries with provenance metadata, three-dimension ranking and budgeted context. No network access.",
   "type": "module",
   "main": "lib/index.js",
   "exports": {

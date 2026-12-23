@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Layered memory client",
-    "description": "Exposes local layered-memory tools (context, search, get, add, status, reindex) that store per-project memories inside each workspace folder, with optional local turn-end auto-write. No network access."
+    "description": "Local-only layered-memory tools (context, search, get, add, add_facts, record_summary, status, reindex) storing per-project structured facts and summaries with provenance metadata inside each workspace folder. Includes three-dimension ranking, token-budgeted context and pinned negative constraints. No network access."
   }
 }
