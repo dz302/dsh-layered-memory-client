@@ -1,6 +1,6 @@
 {
   "name": "dsh-layered-memory-client",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Project development memory management",
   "type": "module",
   "main": "lib/index.js",

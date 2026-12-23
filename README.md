@@ -18,7 +18,7 @@ DeepSeek Harness（DSH）**纯本地**分层记忆工具插件。
 
 - 在 DSH 的插件管理页点击 **Add plugin**（添加插件），填入 Git 地址：
   `https://github.com/dz302/dsh-layered-memory-client`
-- 或从 [Releases](https://github.com/dz302/dsh-layered-memory-client/releases) 下载 `dsh-layered-memory-client-0.3.0.tgz`，把 tgz 的下载地址或本地绝对路径填入添加插件对话框。
+- 或从 [Releases](https://github.com/dz302/dsh-layered-memory-client/releases) 下载 `dsh-layered-memory-client-0.3.1.tgz`，把 tgz 的下载地址或本地绝对路径填入添加插件对话框。
 - 也可先克隆，再把仓库目录的绝对路径填进去：
 
   ```bash

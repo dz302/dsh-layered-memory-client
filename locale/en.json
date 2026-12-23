@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Layered memory client",
+    "title": "Layered memory tool",
     "description": "Local-only layered-memory tools (context, search, get, add, add_facts, record_summary, status, reindex) storing per-project structured facts and summaries with provenance metadata inside each workspace folder. Includes three-dimension ranking, token-budgeted context and pinned negative constraints. No network access."
   }
 }
