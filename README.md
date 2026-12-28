@@ -20,7 +20,7 @@ DeepSeek Harness（DSH）**纯本地**分层记忆工具插件。
 
 - 在 DSH 的插件管理页点击 **Add plugin**（添加插件），填入 Git 地址：
   `https://github.com/dz302/dsh-layered-memory-client`
-- 或从 [Releases](https://github.com/dz302/dsh-layered-memory-client/releases) 下载 `dsh-layered-memory-client-0.5.0.tgz`，把 tgz 的下载地址或本地绝对路径填入添加插件对话框。
+- 或从 [Releases](https://github.com/dz302/dsh-layered-memory-client/releases) 下载 `dsh-layered-memory-client-0.5.1.tgz`，把 tgz 的下载地址或本地绝对路径填入添加插件对话框。
 - 也可先克隆，再把仓库目录的绝对路径填进去：
 
   ```bash
@@ -196,4 +196,4 @@ score = 0.5 × relevance + 0.3 × importance + 0.2 × recency
 
 - 主文件：`lib/index.js`（运行时依赖仅 `@deepseek-ai/schemastery` 与 Node 内置模块 `node:fs/promises`、`node:fs`、`node:crypto`、`node:path`、`node:sqlite`；没有任何网络模块）。
 - 仓库自带 MIT [LICENSE](LICENSE)。
-- 验证（v0.5.0，DSH 0.4.0-rc.1）：39 项离线行为测试通过（含 volatile `autoWrite` 实时开关、Config schema、可配置评分、SQLite 五表/视图、参数版本、约束、方案对比、经验层等）；8 项真实 Cordis 4.2.1 + DSH ToolsService 集成测试通过；8 项浏览器端 `client.js` React 组件测试通过（开关渲染、无障碍 `role="switch"`、`form.mutate` 的 `path: ['autoWrite']`、保存失败/只读状态、仅使用 `--dsw-alias-*` token）；工具 schema / manifest / 无网络检查通过；全流程 `fetch` 调用数为 0。
+- 验证（v0.5.1，DSH 0.4.0-rc.1）：39 项离线行为测试通过（含 volatile `autoWrite` 实时开关、Config schema、可配置评分、SQLite 五表/视图、参数版本、约束、方案对比、经验层等）；8 项真实 Cordis 4.2.1 + DSH ToolsService 集成测试通过；8 项浏览器端 `client.js` React 组件测试通过（开关渲染、无障碍 `role="switch"`、`form.mutate` 的 `path: ['autoWrite']`、保存失败/只读状态、仅使用 `--dsw-alias-*` token）；工具 schema / manifest / 无网络检查通过；全流程 `fetch` 调用数为 0。
