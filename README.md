@@ -7,7 +7,7 @@ DeepSeek Harness（DSH）**纯本地**分层记忆工具插件。
 - **只在显式调用工具时读取**：没有自动注入上下文、没有后台轮询、插件自身不调用任何 LLM。
 - 兼容 DSH `^0.4.0-rc.1`（在 0.4.0-rc.1 上测试）；需要 Node `>=22.5`（使用内置 `node:sqlite`）。运行时依赖仅 `@deepseek-ai/schemastery`（用于官方 Config schema）与 Node 内置模块。
 
-> v0.4.0：升级到 DSH 0.4 兼容；新增官方 `Config` schema、可配置的评分权重/衰减、项目态 SQLite 关系表（project / params / constraints / schemes / scheme_params + 视图 `v_active_params`、`v_scheme_values`）与经验沉淀工具 `layered_memory_record_experience`。
+
 
 ## 设计边界：DSH 管会话，插件管跨会话工程记忆
 
@@ -20,7 +20,7 @@ DeepSeek Harness（DSH）**纯本地**分层记忆工具插件。
 
 - 在 DSH 的插件管理页点击 **Add plugin**（添加插件），填入 Git 地址：
   `https://github.com/dz302/dsh-layered-memory-client`
-- 或从 [Releases](https://github.com/dz302/dsh-layered-memory-client/releases) 下载 `dsh-layered-memory-client-0.4.0.tgz`，把 tgz 的下载地址或本地绝对路径填入添加插件对话框。
+- 或从 [Releases](https://github.com/dz302/dsh-layered-memory-client/releases) 下载 `dsh-layered-memory-client-0.5.0.tgz`，把 tgz 的下载地址或本地绝对路径填入添加插件对话框。
 - 也可先克隆，再把仓库目录的绝对路径填进去：
 
   ```bash
@@ -45,6 +45,20 @@ DeepSeek Harness（DSH）**纯本地**分层记忆工具插件。
 ```
 
 这些配置由导出的 Schemastery `Config` schema 校验并填入默认值（符合 DSH 官方插件配置约定）。
+
+## UI 开关：自动写入
+
+v0.5.0 增加了浏览器端配置页（`client.js`）：在 DSH 的插件管理页打开 `分层记忆工具` / `dsh-layered-memory-client` 包，点组件 `layered-memory` 的 **Configure / 配置**，会看到一个与宿主设置同样式的开关：
+
+- 标题：**自动写入完成的轮次**（English: *Auto-write completed turns*）
+- 描述会随开关状态切换，说明开启后只把正常完成的轮次保存到当前工程 `.dsh-memory/memory.jsonl`、仅本地、不是结构化事实
+- 点击开关通过 DSH 的配置表单（`plugins.row.config` slot + `form.mutate`）保存到当前 DSH profile 的 `cordis.patch.yml`；`autoWrite` 字段声明为 **volatile**，因此修改立即生效，不需要重载插件或重启
+- 插件读取配置时使用 `autoWrite.get()`，所以状态栏 `layered_memory_status.autoWrite` 和自动写入行为都会立即跟随开关
+- 若更高层配置覆盖了该字段或当前 profile 只读，开关会禁用并显示原因
+- 仅 `autoWrite` 是 volatile 字段并出现在这个表单里；`storageDir`、`contextTokenBudget`、评分权重等其它配置仍在 `cordis.patch.yml` 中编辑
+- 关闭开关后不会自动写入；若在一轮中途关闭，该轮的挂起状态会在 `turn/end` 时丢弃
+
+该 UI 只在 DSH 0.4+（带 `plugins.row.config` 配置页和 volatile 表单的版本）中显示。客户端模块遵循 DSH 的 `dsh.client` 清单（`platform: web`、`immediately: true`、依赖 `@deepseek-ai/dsh-client-locale` 与 `@deepseek-ai/dsh-client-ui-plugin-manager`），样式只使用 `--dsw-alias-*` 主题 token，不直接依赖 `@deepseek-ai/dsh-client-ui-primitives`。
 
 ## 记忆存在哪里
 
@@ -182,13 +196,14 @@ score = 0.5 × relevance + 0.3 × importance + 0.2 × recency
 
 - 主文件：`lib/index.js`（运行时依赖仅 `@deepseek-ai/schemastery` 与 Node 内置模块 `node:fs/promises`、`node:fs`、`node:crypto`、`node:path`、`node:sqlite`；没有任何网络模块）。
 - 仓库自带 MIT [LICENSE](LICENSE)。
-- 验证（v0.4.0，DSH 0.4.0-rc.1）：38 项离线行为测试通过（原有 30 项 + Config schema、可配置评分、SQLite 五表/视图、参数版本、约束、方案对比、经验层等 8 项）；8 项真实 Cordis 4.2.1 + DSH ToolsService 集成测试通过；工具 schema / manifest / 无网络检查通过；全流程 `fetch` 调用数为 0。
+- 验证（v0.5.0，DSH 0.4.0-rc.1）：39 项离线行为测试通过（含 volatile `autoWrite` 实时开关、Config schema、可配置评分、SQLite 五表/视图、参数版本、约束、方案对比、经验层等）；8 项真实 Cordis 4.2.1 + DSH ToolsService 集成测试通过；8 项浏览器端 `client.js` React 组件测试通过（开关渲染、无障碍 `role="switch"`、`form.mutate` 的 `path: ['autoWrite']`、保存失败/只读状态、仅使用 `--dsw-alias-*` token）；工具 schema / manifest / 无网络检查通过；全流程 `fetch` 调用数为 0。
 
 ## 与 DSH 官方开发文档的对应关系
 
 - 插件形式：`name` / `inject` / `apply` 函数式 Host 插件，符合官方 *Your first plugin*；依赖通过 `inject = ['tools', 'workingDirectory']` 声明；资源用 `ctx.on` / `ctx.effect` 注册并在卸载时自动清理。
 - 配置：导出 Schemastery `Config` schema（像官方 *Plugin configuration* 一样校验并在加载时填默认值）；README 中的可调项都可通过 `cordis.patch.yml` 设置。
 - 工具：通过 `ctx.tools.register` 注册，使用 dsh-tools 支持的 `ToolDefinition` 契约（`parameters` / `output.schema` / `output.render` / `timeoutMs` / `host: 'bound'` / `isConcurrencySafe` / `execute(args, exec)`）。与官方教程示例的差别：本插件用原生 `ToolDefinition` 对象 + 自有递归校验，而不是从 `@deepseek-ai/dsh-tools` 导入 `defineTool`；行为等价并已通过 dsh-tools 运行时 schema 校验与真实 ToolsService 集成测试（这样可保持对 DSH 包的无 peer 依赖）。
+- UI 插件：`client.js` 通过 `window.__ModuleLoader__.load` 注册浏览器模块，`dsh.client` 声明 `platform: web` 与 client 依赖，用 `ctx.slots.inject('plugins.row.config', ...)` 注册配置页；`autoWrite` 使用 Schemastery `.volatile()`，自定义页面同时通过可选 `ctx.inject(['settings'])` 调用 `settings.configure({ auto: false })` 避免自动生成重复表单。
 - 打包/部署：`package.json` 声明 `dsh.bundle.patch`，`cordis.patch.yml` 按 `id`/`name` 插入插件行，`files` 包含全部运行时文件，提供 `locale/*.json` + `icon.svg`，`engines.dsh` 与运行版本匹配；纯 JavaScript 预构建、无需 `prepare` 构建脚本（GitHub/本地目录安装即可），并已在 GitHub Release 与 npm 发布。
 - 纯本地约束：没有 `fetch` / `http` / `https` / `net` / `dns` 或模型调用；仅 `@deepseek-ai/schemastery` 与 Node 内置模块。
 
